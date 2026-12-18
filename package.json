@@ -1,0 +1,73 @@
+{
+  "name": "@agentrq/agh-plugin-agentrq",
+  "version": "0.2.8",
+  "description": "AgentRQ 任务管理器接入：把 AgentRQ 工作区的 MCP 服务（任务、记忆、技能、站点工具、帮助）声明为 AGH 连接，并提供工作区接入状态与协作约定说明。",
+  "keywords": [
+    "agnes-plugin",
+    "mcp",
+    "agentrq",
+    "task-manager",
+    "workspace"
+  ],
+  "homepage": "https://github.com/agentrq/agentrq/tree/main/plugins/deepseek-harness",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentrq/agentrq.git",
+    "directory": "plugins/deepseek-harness"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "mcp.json",
+    "SETUP.md",
+    "README.md",
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=22"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "AgentRQ 工作区接入",
+          "summary": "把 AgentRQ 工作区的 MCP 服务声明为 AGH 连接，并提供接入状态自检与协作约定技能。",
+          "description": "AgentRQ 把任务、记忆、技能、站点工具与帮助都放在一个工作区 MCP 端点上（streamable HTTP，凭 ?token= 认证）。本插件用 mcp.json 把该端点声明为 AGH 连接，模型因此得到 mcp__agentrq__* 系列工具；另注册一个只读工具报告当前接入配置（端点是否填写、令牌是否就位），并附带 agentrq-protocol 技能说明远程协作约定。服务不可达或未配置时，工具返回可读的修复步骤而不是抛错。",
+          "locales": {
+            "en": {
+              "displayName": "AgentRQ workspace bridge",
+              "summary": "Declares the AgentRQ workspace MCP endpoint as an AGH connection and ships a read-only readiness check plus the remote collaboration protocol skill.",
+              "description": "AgentRQ exposes tasks, memory, skills, site tools and help on one workspace MCP endpoint (streamable HTTP, authenticated by ?token=). This plugin declares that endpoint in mcp.json so the model gets the mcp__agentrq__* tools, and registers one read-only tool that reports the current connection configuration plus an agentrq-protocol skill describing the remote collaboration agreement."
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills"
+    ],
+    "metadata": {
+      "displayName": "AgentRQ 工作区接入",
+      "summary": "把 AgentRQ 工作区的 MCP 服务声明为 AGH 连接，并提供接入状态自检与协作约定技能。",
+      "description": "AgentRQ 把任务、记忆、技能、站点工具与帮助都放在一个工作区 MCP 端点上（streamable HTTP，凭 ?token= 认证）。本插件用 mcp.json 把该端点声明为 AGH 连接，模型因此得到 mcp__agentrq__* 系列工具；另注册一个只读工具报告当前接入配置（端点是否填写、令牌是否就位），并附带 agentrq-protocol 技能说明远程协作约定。服务不可达或未配置时，工具返回可读的修复步骤而不是抛错。",
+      "locales": {
+        "en": {
+          "displayName": "AgentRQ workspace bridge",
+          "summary": "Declares the AgentRQ workspace MCP endpoint as an AGH connection and ships a read-only readiness check plus the remote collaboration protocol skill.",
+          "description": "AgentRQ exposes tasks, memory, skills, site tools and help on one workspace MCP endpoint (streamable HTTP, authenticated by ?token=). This plugin declares that endpoint in mcp.json so the model gets the mcp__agentrq__* tools, and registers one read-only tool that reports the current connection configuration plus an agentrq-protocol skill describing the remote collaboration agreement."
+        }
+      }
+    }
+  }
+}

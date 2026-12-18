@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "@agentrq/agh-plugin-agentrq",
+  "version": "0.2.8",
+  "canonicalId": "npm:@agentrq/dsh-plugin-agentrq@0.2.8",
+  "originRepo": "agentrq/agentrq",
+  "sourceDigest": "sha256:313342b2a4a1c1353d814a823a84b6c5f53914b00ff45072a39d13c1953bdd51",
+  "candidateDigest": "sha256:f06b7e15d1701bba8ce20bfa06c96591010f81a1311b5f8232986a463546d9d1",
+  "updatedAt": "2026-12-18T12:29:02.480Z"
+}
